@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #quiz-container {
+      text-align: center;
+      margin-top: 30px;
+    }
+    button { margin: 5px; padding: 10px 15px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Interactive Quiz</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="quiz.html">Interactive Quiz</a>
+    <a href="api.html">Fetch API</a>
+  </nav>
+
+  <main>
+    <div id="quiz-container">
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <h3 id="result"></h3>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Web Practice Project</p>
+  </footer>
+
+  <script>
+    const quizData = [
+      { question: "What does HTML stand for?", options: ["HyperText Markup Language", "Home Tool Markup Language", "Hyper Transfer Markup Language"], answer: 0 },
+      { question: "Which language adds interactivity to websites?", options: ["Python", "JavaScript", "CSS"], answer: 1 },
+      { question: "What property makes a website responsive?", options: ["Transitions", "Media Queries", "Animations"], answer: 1 }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const qEl = document.getElementById("question");
+    const optEl = document.getElementById("options");
+    const resEl = document.getElementById("result");
+
+    function loadQuestion() {
+      const q = quizData[current];
+      qEl.textContent = q.question;
+      optEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        optEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(i) {
+      if (i === quizData[current].answer) score++;
+      current++;
+      if (current < quizData.length) loadQuestion();
+      else resEl.textContent = `You scored ${score}/${quizData.length}`;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
